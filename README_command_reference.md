@@ -15987,7 +15987,7 @@ cpdctl pipeline commit {--pipeline-id PIPELINE-ID | --pipeline PIPELINE-NAME} [-
     --project-id 9fab83da-98cb-4f18-a7ba-b6f0435c9673
 ```
 ## • <a name="pipeline_compile">`pipeline compile`</a>
-Generate Runtime code for a Watson pipeline in the specified project or catalog for a specified runtime type. Either project_id or catalog_id must be specified.
+Generate Runtime code for an orchestration pipeline in the specified project or catalog for a specified runtime type. Either project_id or catalog_id must be specified. On Cloud Pak for Data with Orchestration Pipelines 6.0 or later, the gRPC route must be enabled by setting the Zen flag zenGrpcEnabled to true.
 
 ```sh
 cpdctl pipeline compile {--pipeline-id PIPELINE-ID | --pipeline PIPELINE-NAME} [--recursive=RECURSIVE] [--catalog-id CATALOG-ID] [{--project-id PROJECT-ID | --project PROJECT-NAME}] [{--space-id SPACE-ID | --space SPACE-NAME}] [--enable-debug=ENABLE_DEBUG] [--enable-inline=ENABLE-INLINE] [--enable-versioning=ENABLE-VERSIONING] [--code] [--verbose]
@@ -16572,7 +16572,7 @@ cpdctl pipeline cleanup delete-artifacts --retention-time RETENTION --output-fil
 	--force
 ```
 ## • <a name="pipeline_cleanup_delete-cache">`pipeline cleanup delete-cache`</a>
-This command deletes execution cache data created by Watson Pipeline runs for a specific pipeline. Identifiers of pipeline whose cache data are deleted are preserved in the output file. This action applies to cache data stored on mounted filesystem. To enable that option specify --assets-dir-path parameter. Only files from job runs that started before a specific point in time are deleted.
+This command deletes execution cache data created by Watson Pipeline runs for a specific pipeline. Identifiers of pipeline whose cache data are deleted are preserved in the output file. This action applies to cache data stored on mounted filesystem. To enable that option specify --assets-dir-path parameter. Only files from job runs that started before a specific point in time are deleted. On Cloud Pak for Data with Orchestration Pipelines 6.0 or later, the gRPC route must be enabled by setting the Zen flag zenGrpcEnabled to true.
 
 ```sh
 cpdctl pipeline cleanup delete-cache --output-file OUTPUT-FILE [--project PROJECT | {--project-id PROJECT-ID | --project PROJECT-NAME} ] [--space SPACE | {--space-id SPACE-ID | --space SPACE-NAME}] [--pipeline PIPELINE | {--pipeline-id PIPELINE-ID | --pipeline PIPELINE-NAME}] [--job JOB | {--job-id JOB-ID | --job JOB-NAME}] [--run-name RUN-NAME] [--assets-dir-path ASSETS-DIR-PATH | --file-api-mount-path FILE-API-MOUNT-PATH] [--artifact-store-mount-path ARTIFACT_STORE_MOUNT_PATH] [--retention-time RETENTION-TIME] [--output-file OUTPUT-FILE] [--recursive] [--revision-id REVISION-ID] [flags]
@@ -17666,10 +17666,15 @@ cpdctl project get-pipeline-settings [{--project-id PROJECT-ID | --project PROJE
 Returns a list of projects filtered by the specified query parameters. By default, only projects that the authenticated user is a member of are returned. In IBM Cloud Pak for Data (CPD), all projects in the cluster are returned (regardless of project membership) if the authenticated user is assigned either the "Manage projects" or "Monitor project workloads" CPD permission. In IBM Cloud Pak for Data (CPDaaS), all projects associated with an IBM Cloud Account are returned (regardless of project membership) if the authenticated user is added to the IBM Cloud Account and assigned the IAM "Manager" role. This command lists only Analytics projects. Data Quality projects are not supported.
 
 ```sh
-cpdctl project list [--bss-account-id BSS-ACCOUNT-ID] [--type cpd,wx,wca,dpx,wxbi] [--member MEMBER] [--roles admin,editor,viewer] [--tag-names TAG-NAMES] [--name NAME] [--match exact | keyword] [--guids GUIDS] [--include name,fields,members,tags,settings,everything,nothing] [--limit LIMIT] [--bookmark BOOKMARK] [--skip SKIP] [--cpdaas-include-permissions=CPDAAS-INCLUDE-PERMISSIONS] [-j, --jmes-query JMES-QUERY] [--jq JQ-QUERY] [--output OUTPUT] [-q, --quiet]
+cpdctl project list [--bss-account-id BSS-ACCOUNT-ID] [--type cpd,wx,wca,dpx,wxbi] [--member MEMBER] [--roles admin,editor,viewer] [--tag-names TAG-NAMES] [--name NAME] [--match exact | keyword] [--guids GUIDS] [--include name,fields,members,tags,settings,everything,nothing] [--limit LIMIT] [--bookmark BOOKMARK] [--skip SKIP] [--all-pages] [--cpdaas-include-permissions=CPDAAS-INCLUDE-PERMISSIONS] [-j, --jmes-query JMES-QUERY] [--jq JQ-QUERY] [--output OUTPUT] [-q, --quiet]
 ```
 
 #### Command options
+
+`--all-pages` (bool)
+:   Invoke multiple requests to display all pages of the collection for list. Cannot be combined with --limit, --bookmark or --skip.
+
+    The default value is `false`.
 
 `-b`, `--bookmark` (string)
 :   The bookmark is an opaque key returned in the query results set that serves as a reference to the next page of query results. Specify the bookmark on subsquent query requests to retrieve the next page of query results. Used for pagination in conjunction with the "limit" query parameter.
@@ -17800,7 +17805,7 @@ cpdctl project update {--project-id PROJECT-ID | --project PROJECT-NAME} [--cata
 Update project settings for Orchestration Pipelines.
 
 ```sh
-cpdctl project update-pipeline-settings [--allowed-operational-scope WIDE_SCOPE | INNER_SCOPE] [--bash-script-timeout BASH-SCRIPT-TIMEOUT] [--default-pipeline-job-name-suffix DEFAULT-PIPELINE-JOB-NAME-SUFFIX] [{--environment-id ENVIRONMENT-ID | --environment ENVIRONMENT-NAME}] [--jobs-deletion-mode DELETE_PIPELINE_JOBS | LEAVE_ORPHAN_JOBS] [--nested-job-execution-mode INLINE_MODE | INDEPENDENT_JOBS_MODE] [--pipeline-save-mode AUTO_SAVE | MANUAL_SAVE] [--resource-reference-type SEARCH_BY_ATTRIBUTES | EXACT_BY_ID] [--runner-type PIPELINE_RUNNER | DATASTAGE_OPTIMIZED_RUNNER] [{--project-id PROJECT-ID | --project PROJECT-NAME}] [-j, --jmes-query JMES-QUERY] [--jq JQ-QUERY] [--output OUTPUT] [-q, --quiet] --settings SETTINGS
+cpdctl project update-pipeline-settings [--allowed-operational-scope WIDE_SCOPE | INNER_SCOPE] [--bash-script-timeout BASH-SCRIPT-TIMEOUT] [--default-pipeline-job-name-suffix DEFAULT-PIPELINE-JOB-NAME-SUFFIX] [{--environment-id ENVIRONMENT-ID | --environment ENVIRONMENT-NAME}] [--jobs-deletion-mode DELETE_PIPELINE_JOBS | LEAVE_ORPHAN_JOBS] [--nested-job-execution-mode INLINE_MODE | INDEPENDENT_JOBS_MODE] [--pipeline-save-mode AUTO_SAVE | MANUAL_SAVE] [--resource-reference-type SEARCH_BY_ATTRIBUTES | EXACT_BY_ID] [--runner-type PIPELINE_RUNNER | DATASTAGE_OPTIMIZED_RUNNER] [--truncate-type TRUNCATE_STAGENAMES | STAGENAMES] [{--project-id PROJECT-ID | --project PROJECT-NAME}] [-j, --jmes-query JMES-QUERY] [--jq JQ-QUERY] [--output OUTPUT] [-q, --quiet] --settings SETTINGS
 ```
 
 #### Command options
@@ -17809,7 +17814,7 @@ cpdctl project update-pipeline-settings [--allowed-operational-scope WIDE_SCOPE 
 :   Type of the allowed operational scope. Allowable values are: WIDE_SCOPE, INNER_SCOPE.
 
 `--bash-script-timeout` (string)
-:   Bash script timeout duration, default value is 0.
+:   Bash script timeout duration, default value is 0. Format: string that ends in the suffix "s" (indicating seconds) and is preceded by the number of seconds.
 
 `--cpd-scope` (string)
 :   CPD project scope, e.g. 'cpd://default-profile/projects/7bccdda4-9752-4f37-868e-891de6c48135'
@@ -17847,6 +17852,9 @@ cpdctl project update-pipeline-settings [--allowed-operational-scope WIDE_SCOPE 
 `--settings` (string)
 :   All settings as a JSON string or a settings file path prefixed with '@'. This option is mutually exclusive with all other setting options.
 
+`--truncate-type` (string)
+:   Type of the truncate names. The default value is STAGENAMES. Allowable values are: TRUNCATE_STAGENAMES, STAGENAMES.
+
 ##### Example
 
 ```sh
@@ -17860,6 +17868,7 @@ cpdctl project update-pipeline-settings [--allowed-operational-scope WIDE_SCOPE 
     --pipeline-save-mode AUTO_SAVE \
     --resource-reference-type SEARCH_BY_ATTRIBUTES \
     --runner-type PIPELINE_RUNNER \
+    --truncate-type STAGENAMES \
     --project-id exampleString  \
     --settings settingsJson
 ```
@@ -18471,7 +18480,7 @@ cpdctl space update {--space-id SPACE-ID | --space SPACE-NAME} {--json-patch (JS
 Update deployment space settings for Orchestration Pipelines.
 
 ```sh
-cpdctl space update-pipeline-settings [--allowed-operational-scope WIDE_SCOPE | INNER_SCOPE] [--bash-script-timeout BASH-SCRIPT-TIMEOUT] [--default-pipeline-job-name-suffix DEFAULT-PIPELINE-JOB-NAME-SUFFIX] [{--environment-id ENVIRONMENT-ID | --environment ENVIRONMENT-NAME}] [--jobs-deletion-mode DELETE_PIPELINE_JOBS | LEAVE_ORPHAN_JOBS] [--nested-job-execution-mode INLINE_MODE | INDEPENDENT_JOBS_MODE] [--pipeline-save-mode AUTO_SAVE | MANUAL_SAVE] [--resource-reference-type SEARCH_BY_ATTRIBUTES | EXACT_BY_ID] [--runner-type PIPELINE_RUNNER | DATASTAGE_OPTIMIZED_RUNNER] [{--space-id SPACE-ID | --space SPACE-NAME}] [-j, --jmes-query JMES-QUERY] [--jq JQ-QUERY] [--output OUTPUT] [-q, --quiet] --settings SETTINGS
+cpdctl space update-pipeline-settings [--allowed-operational-scope WIDE_SCOPE | INNER_SCOPE] [--bash-script-timeout BASH-SCRIPT-TIMEOUT] [--default-pipeline-job-name-suffix DEFAULT-PIPELINE-JOB-NAME-SUFFIX] [{--environment-id ENVIRONMENT-ID | --environment ENVIRONMENT-NAME}] [--jobs-deletion-mode DELETE_PIPELINE_JOBS | LEAVE_ORPHAN_JOBS] [--nested-job-execution-mode INLINE_MODE | INDEPENDENT_JOBS_MODE] [--pipeline-save-mode AUTO_SAVE | MANUAL_SAVE] [--resource-reference-type SEARCH_BY_ATTRIBUTES | EXACT_BY_ID] [--runner-type PIPELINE_RUNNER | DATASTAGE_OPTIMIZED_RUNNER] [--truncate-type TRUNCATE_STAGENAMES | STAGENAMES] [{--space-id SPACE-ID | --space SPACE-NAME}] [-j, --jmes-query JMES-QUERY] [--jq JQ-QUERY] [--output OUTPUT] [-q, --quiet] --settings SETTINGS
 ```
 
 #### Command options
@@ -18480,7 +18489,7 @@ cpdctl space update-pipeline-settings [--allowed-operational-scope WIDE_SCOPE | 
 :   Type of the allowed operational scope. Allowable values are: WIDE_SCOPE, INNER_SCOPE.
 
 `--bash-script-timeout` (string)
-:   Bash script timeout duration, default value is 0.
+:   Bash script timeout duration, default value is 0. Format: string that ends in the suffix "s" (indicating seconds) and is preceded by the number of seconds.
 
 `--cpd-scope` (string)
 :   CPD space scope, e.g. 'cpd://default-profile/spaces/7bccdda4-9752-4f37-868e-891de6c48135'
@@ -18518,6 +18527,9 @@ cpdctl space update-pipeline-settings [--allowed-operational-scope WIDE_SCOPE | 
 `--space-id` (string)
 :   Deployment space identifier. This option is mutually exclusive with '--space'.
 
+`--truncate-type` (string)
+:   Type of the truncate names. The default value is STAGENAMES. Allowable values are: TRUNCATE_STAGENAMES, STAGENAMES.
+
 ##### Example
 
 ```sh
@@ -18531,6 +18543,7 @@ cpdctl space update-pipeline-settings [--allowed-operational-scope WIDE_SCOPE | 
     --pipeline-save-mode AUTO_SAVE \
     --resource-reference-type SEARCH_BY_ATTRIBUTES \
     --runner-type PIPELINE_RUNNER \
+    --truncate-type STAGENAMES \
     --space-id exampleString \
     --settings settingsJson
 ```
@@ -37802,7 +37815,8 @@ The following example shows the format of the V1AssetContainerSettings object.
   "nested_job_execution_mode" : "INLINE_MODE",
   "pipeline_save_mode" : "AUTO_SAVE",
   "resource_reference_type" : "SEARCH_BY_ATTRIBUTES",
-  "runner_type" : "PIPELINE_RUNNER"
+  "runner_type" : "PIPELINE_RUNNER",
+  "truncate_type" : "STAGENAMES"
 }
 ```
 ### <a name="cli-v1-execution-cache-settings-example-schema">V1ExecutionCacheSettings</a>
